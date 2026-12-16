@@ -23,3 +23,7 @@ H00 remains open: macOS and independent review pending. H01 synthetic candidate 
 5. Preserve project data and account boundaries. Stop at the review gate; no live app installation, sign-in/switch actions, release or upstream PR.
 
 Rollback: retain all prior evidence in Git history; use a reviewed revert if documentation correction is needed. Never reset or clean a working tree containing unfinished work.
+
+## Attempt 2 update
+
+The cancelled macOS job was retried successfully at the scheduling/API level. Current observed test status: QUEUED / NOT VERIFIED. See [CI evidence](evidence/H00-R1-ci-49757684905.md#attempt-2--2026-12-16) and [job 153298407637](https://github.com/DXBMARK/claude-switch/actions/runs/49757684905/job/153298407637). Same tested SHA; no runtime or test changes. H00 remains HOLD; do not infer acceptance from scheduling.
