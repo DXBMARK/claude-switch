@@ -1,0 +1,27 @@
+name: macOS runner health
+# H02-C run 49835210419: Linux passed; Intel macOS cancelled before any steps.
+# Probe allocation only; no checkout, credentials, project data or application access.
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/runner-health.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  allocation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
+    steps:
+      - name: Verify runner allocation and platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          date -u
+          uname -a
+          sw_vers
+          test "$(uname -s)" = Darwin
+          echo 'Allocation probe passed; not an H02-C acceptance result.'
