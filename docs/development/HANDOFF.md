@@ -20,3 +20,7 @@ H02-B implements no-follow read-only metadata inventory and explicit permission 
 4. Preserve all original projects, account boundaries and official controls. No real data or application operation, install, release, upstream PR, or purchase-readiness claim.
 
 Rollback: reviewed revert preserving all evidence; no destructive Git operations.
+
+## Owner decision — next integration and localization gates
+
+The owner requires a reviewed, all-PASS integration PR into the fork's main after H04 and before H05, followed by merged-tree verification and stable handoff. H05 starts with professional Modern Standard Arabic translation of all officially published README/docs, then bilingual technical review before UI/RTL. See [roadmap](ROADMAP.md#owner-approved-pre-localization-merge-gate-2026-12-16). Current H02 HOLD and next authorized technical task are unchanged.

@@ -41,3 +41,9 @@ Use standard macOS Intel runner for the next native fixture run after two ARM64 
 ### Native macOS CI verified
 
 Run 49766760894: Ubuntu and macOS 15.8.3 Intel/APFS each passed all 26 characterization/planner tests on `377bb74f12d90777fc5597673eff381d3822c35a`. Intel runner acquisition workaround verified. ARM64/target-version evidence and independent review remain open. See [results](evidence/H00-R1-runner-allocation.md#verified-remediation-outcome--run-49766760894).
+
+## Owner-approved pre-localization merge gate (2026-12-16)
+
+Complete H00-H04 applicable acceptance gates, independent review and regression evidence before opening the integration PR from dev to the fork's main. Merge only after all required checks pass and outstanding safety blockers are closed; verify the merged tree with the full suite, record its SHA and publish a stable handoff before starting H05. If merged-tree checks fail, stop and remediate through a reviewed PR. No upstream submission or production installation is authorized by this gate.
+
+H05 is documentation-first: inventory every officially published README and documentation file at the accepted source revision; produce idiomatic, professional Modern Standard Arabic translations, not literal machine translation. Preserve technical meaning, warnings, code, commands, identifiers, paths, links, images and examples. Keep English originals; provide language navigation, source revision tracking, consistent glossary and bilingual technical review. Check translated coverage, links/anchors, code parity and mixed-direction rendering before UI localization. H05-A documentation inventory/translation; H05-B linguistic and technical review; H05-C UI strings; H05-D RTL/mixed direction; H05-E accessibility and regression tests; H05-F review and contribution preparation. Exact translated file layout is deferred until source inventory. No claim of upstream endorsement before maintainer acceptance.
