@@ -31,3 +31,7 @@ The cancelled macOS job was retried successfully at the scheduling/API level. Cu
 ## Runner allocation remediation
 
 Attempt 2 ended CANCELLED / NOT TESTED; the screenshot and job metadata establish a hosted ARM64 runner acquisition failure before test steps. Changed the macOS fixture job to the official standard Intel pool and improved filesystem diagnostics. See [runner allocation investigation](evidence/H00-R1-runner-allocation.md). Static validation passed; new CI execution is pending verification. ARM64 and actual target macOS version coverage remain separate open gates. No runtime/test changes. H00 remains HOLD.
+
+## Verified native macOS result
+
+CI run [49766760894](https://github.com/DXBMARK/claude-switch/actions/runs/49766760894) completed successfully at tested SHA `377bb74f12d90777fc5597673eff381d3822c35a`. Linux 26/26; macOS 15.8.3 Intel/APFS 26/26. The runner acquisition workaround succeeded. See [complete sanitized results](evidence/H00-R1-runner-allocation.md#verified-remediation-outcome--run-49766760894). H00 remains HOLD for independent review, ARM64/actual target version coverage, and the separate later integrity and live compatibility gates. No runtime/test changes. Do not infer production readiness.

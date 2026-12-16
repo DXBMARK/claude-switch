@@ -35,3 +35,7 @@ Production use: HOLD.
 ### H00 runner coverage clarification
 
 Use standard macOS Intel runner for the next native fixture run after two ARM64 allocation failures. This does not remove ARM64 or target-version compatibility from acceptance. See [runner allocation evidence](evidence/H00-R1-runner-allocation.md).
+
+### Native macOS CI verified
+
+Run 49766760894: Ubuntu and macOS 15.8.3 Intel/APFS each passed all 26 characterization/planner tests on `377bb74f12d90777fc5597673eff381d3822c35a`. Intel runner acquisition workaround verified. ARM64/target-version evidence and independent review remain open. See [results](evidence/H00-R1-runner-allocation.md#verified-remediation-outcome--run-49766760894).

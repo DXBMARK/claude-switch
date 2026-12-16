@@ -41,3 +41,7 @@ Next: verify this revision on a disposable macOS runner and design the independe
 ## CI follow-up — 2026-12-16
 
 The full checkout Linux job at `140fbba0816458285f0b4ed536382245e59247c4` passed all 26 tests. The macOS job was cancelled and remains untested. See [the durable CI evidence record](evidence/H00-R1-ci-49757684905.md) for exact output, provenance, limitations and current gate. This supersedes the earlier full-tree execution gap for Linux only. H00 remains HOLD.
+
+## Native macOS CI follow-up
+
+The prior ARM64 jobs were cancelled at runner acquisition. A new Intel macOS runner completed successfully alongside Linux at tested SHA `377bb74f12d90777fc5597673eff381d3822c35a` (26/26 on each, APFS verified on macOS 15.8.3). [Full evidence](evidence/H00-R1-runner-allocation.md). H00 remains HOLD pending remaining gates; no application fix or live account continuity is certified.
