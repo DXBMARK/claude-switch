@@ -27,9 +27,10 @@ The H01 pure planner uses a synthetic records schema only. It is deliberately no
 After each accepted slice, publish a sanitized checkpoint containing stage ID, scope, parent and tested commit, remote ref, test evidence, outstanding blockers, rollback path and exact next task. Stop the session. Start the next session from the latest accepted checkpoint after checking branch, commit, working tree, current roadmap and evidence. If interrupted, keep a separate INCOMPLETE checkpoint; do not relabel unfinished work as accepted. Preserve uncommitted files and do not reset or clean them. Maintain a single writer per working tree. The full original user conversation is not a prerequisite to resume a documented task.
 
 ## Current status
-H00: Linux full-tree 26/26 PASS; macOS CANCELLED / NOT TESTED and independent review pending. See [CI evidence](evidence/H00-R1-ci-49757684905.md).
+H00: full-tree Linux and macOS 15.8.3 Intel/APFS 26/26 PASS each; ARM64, target OS and independent review pending. See [CI evidence](evidence/H00-R1-runner-allocation.md).
 H01: isolated candidate only.
-H02-H06: not started.
+H02-A: independent staging primitives implemented; focused local 24/24 PASS; full CI and remaining H02 gates pending. See [contract](FILESYSTEM_SAFETY.md) and [evidence](evidence/H02-A-filesystem-primitives.md).
+H03-H06: not started.
 Production use: HOLD.
 
 ### H00 runner coverage clarification
