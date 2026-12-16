@@ -27,3 +27,7 @@ Rollback: retain all prior evidence in Git history; use a reviewed revert if doc
 ## Attempt 2 update
 
 The cancelled macOS job was retried successfully at the scheduling/API level. Current observed test status: QUEUED / NOT VERIFIED. See [CI evidence](evidence/H00-R1-ci-49757684905.md#attempt-2--2026-12-16) and [job 153298407637](https://github.com/DXBMARK/claude-switch/actions/runs/49757684905/job/153298407637). Same tested SHA; no runtime or test changes. H00 remains HOLD; do not infer acceptance from scheduling.
+
+## Runner allocation remediation
+
+Attempt 2 ended CANCELLED / NOT TESTED; the screenshot and job metadata establish a hosted ARM64 runner acquisition failure before test steps. Changed the macOS fixture job to the official standard Intel pool and improved filesystem diagnostics. See [runner allocation investigation](evidence/H00-R1-runner-allocation.md). Static validation passed; new CI execution is pending verification. ARM64 and actual target macOS version coverage remain separate open gates. No runtime/test changes. H00 remains HOLD.

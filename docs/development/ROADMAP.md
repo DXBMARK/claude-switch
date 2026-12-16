@@ -31,3 +31,7 @@ H00: Linux full-tree 26/26 PASS; macOS CANCELLED / NOT TESTED and independent re
 H01: isolated candidate only.
 H02-H06: not started.
 Production use: HOLD.
+
+### H00 runner coverage clarification
+
+Use standard macOS Intel runner for the next native fixture run after two ARM64 allocation failures. This does not remove ARM64 or target-version compatibility from acceptance. See [runner allocation evidence](evidence/H00-R1-runner-allocation.md).
