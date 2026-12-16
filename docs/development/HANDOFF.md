@@ -1,23 +1,25 @@
-# H00 checkpoint — 2026-12-16
+# H00-R1 checkpoint — 2026-12-16
 
-Status: INCOMPLETE / HOLD. No live behavior has changed. Upstream baseline e2110cfed99683fd0c079604b364b93fd395b0a2 (CLI blob aeaa92ee34b8431333cce0658ec2e83b6c6be1b7).
+Status: INCOMPLETE / HOLD. This is the current handoff, not stage acceptance.
 
-Evidence from isolated Linux Python 3.13.5:
-- Four characterization tests against manually materialized exact helper excerpts: 4/4 reproduced baseline defects (exit 0; these are NOT fix acceptance tests).
-- H01 candidate test-first run before module creation: exit 1 (missing module).
-- H01 isolated synthetic JSON planner: 14/14 passed. Combined run 18/18, exit 0.
-- Baseline test safety hash guard added, then affected tests rerun: 4/4, exit 0.
-- No full repository checkout was possible in the execution container (GitHub DNS unavailable); source reviewed via GitHub connector. Full-tree execution, independent review and macOS/APFS remain pending.
-- The candidate is not connected to the CLI. No transaction implementation, live compatibility, backup restoration or application release is accepted by this checkpoint.
+## Baseline and verified evidence
 
-Reproduce from a verified checkout in an isolated environment, with disposable HOME and TMPDIR, no network, no mounted real user data, Python 3.10+:
-    python3 -m unittest discover -s tests -v
+- Upstream baseline: `e2110cfed99683fd0c079604b364b93fd395b0a2`; CLI blob `aeaa92ee34b8431333cce0658ec2e83b6c6be1b7`.
+- [Original H00 handoff](https://github.com/DXBMARK/claude-switch/blob/6ea132955b6a6536f44c1350d9b524e7ac0395b0/docs/development/HANDOFF.md): 18 synthetic tests; full checkout unavailable locally due to DNS.
+- [H00-R1 backup characterization](ACCEPTANCE-H00-R1.md): 26/26 on isolated Linux Python 3.13.5 using pinned helper excerpts; test commit `2a7c1b6feebf86916dc0368775ff549ae50d3e77`.
+- [Full checkout CI evidence](evidence/H00-R1-ci-49757684905.md): tested SHA `140fbba0816458285f0b4ed536382245e59247c4`, run 49757684905. Ubuntu 26/26 PASS (Python 3.14.4); macOS CANCELLED / NOT TESTED. Raw macOS log unavailable (404). Billing/runner causality unverified.
+- This documentation slice records the evidence policy and verified CI results only. No behavioral change or fresh test run. The remote documentation commit SHA is verified after publication, rather than embedded as a self-reference.
 
-The test_baseline suite intentionally demonstrates defects and pins exact helper hashes. Replace characterization assertions with safety invariants when fixing those helpers. A green characterization test is not proof of a repaired application.
+## Current gate
 
-Next: verify full pinned checkout and source fingerprints; establish synthetic schema adapters and conflict cases before integrating any changes. Review the roadmap and compatibility contract. Preserve original working trees and all account-owned information. Do not run the application, installers, authentication actions or switch commands. No automatic advancement beyond the review gate.
+H00 remains open: macOS and independent review pending. H01 synthetic candidate only; H02-H06 not started. No transaction integration, backup restore, live application compatibility, account portability, or release accepted.
 
-Tested file blob IDs:
-- tests/test_baseline.py: 8254b31a23a0ca81fc517b8484084b5e4c4c2542
-- tests/test_json_plan.py: 8dbfbb09680457b741fe071e33035f735d76c778
-- integrity/json_plan.py: 9068ab9fb84e9c0e27533ae979dc7301ae34b98f
+## Next authorized work
+
+1. Verify branch, actual HEAD, current working tree and [roadmap](ROADMAP.md).
+2. Review [evidence policy](EVIDENCE_POLICY.md) and [compatibility contract](COMPATIBILITY.md).
+3. Obtain verified macOS synthetic test execution when a suitable isolated runner is available; record actual filesystem, Python version, full results and tested SHA. Do not use real user data or change billing.
+4. Design independent non-auth backup/recovery and filesystem safety tests. Keep characterization tests separate from fix acceptance tests; use test-first safety invariants.
+5. Preserve project data and account boundaries. Stop at the review gate; no live app installation, sign-in/switch actions, release or upstream PR.
+
+Rollback: retain all prior evidence in Git history; use a reviewed revert if documentation correction is needed. Never reset or clean a working tree containing unfinished work.

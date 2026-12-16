@@ -37,3 +37,7 @@ No production code changes.
 - No access to or modification of the owner's actual projects, real invoices, backups or application data.
 
 Next: verify this revision on a disposable macOS runner and design the independent, non-auth backup/recovery tests. Keep application installation and purchase-dependent acceptance on HOLD.
+
+## CI follow-up — 2026-12-16
+
+The full checkout Linux job at `140fbba0816458285f0b4ed536382245e59247c4` passed all 26 tests. The macOS job was cancelled and remains untested. See [the durable CI evidence record](evidence/H00-R1-ci-49757684905.md) for exact output, provenance, limitations and current gate. This supersedes the earlier full-tree execution gap for Linux only. H00 remains HOLD.

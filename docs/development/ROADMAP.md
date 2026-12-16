@@ -8,7 +8,7 @@ Baseline: upstream v1.3.0, e2110cfed99683fd0c079604b364b93fd395b0a2. Keep main u
 - Keep authorization, organization boundaries, billing, authentication, and usage enforcement unchanged. Cloud/account data is not a local filesystem migration target.
 - Public repository: synthetic data and redacted evidence only. Never commit credentials, private paths, logs, transcripts, memory or customer data.
 - Treat local Claude Code, Desktop, Cowork and cloud data as distinct compatibility surfaces.
-- Record commands, exit codes, exact Git SHAs, artifact hashes and test results; never conflate a prototype with integration acceptance.
+- Follow [Execution evidence and commit documentation](EVIDENCE_POLICY.md) for every commit and test; never conflate a prototype with integration acceptance.
 
 ## Stages and dependency gates
 | Stage | Deliverable | Exit gate |
@@ -27,7 +27,7 @@ The H01 pure planner uses a synthetic records schema only. It is deliberately no
 After each accepted slice, publish a sanitized checkpoint containing stage ID, scope, parent and tested commit, remote ref, test evidence, outstanding blockers, rollback path and exact next task. Stop the session. Start the next session from the latest accepted checkpoint after checking branch, commit, working tree, current roadmap and evidence. If interrupted, keep a separate INCOMPLETE checkpoint; do not relabel unfinished work as accepted. Preserve uncommitted files and do not reset or clean them. Maintain a single writer per working tree. The full original user conversation is not a prerequisite to resume a documented task.
 
 ## Current status
-H00: evidence prepared, full-tree and independent review pending.
+H00: Linux full-tree 26/26 PASS; macOS CANCELLED / NOT TESTED and independent review pending. See [CI evidence](evidence/H00-R1-ci-49757684905.md).
 H01: isolated candidate only.
 H02-H06: not started.
 Production use: HOLD.
