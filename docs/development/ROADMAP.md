@@ -30,6 +30,7 @@ After each accepted slice, publish a sanitized checkpoint containing stage ID, s
 H00: full-tree Linux and macOS 15.8.3 Intel/APFS 26/26 PASS each; ARM64, target OS and independent review pending. See [CI evidence](evidence/H00-R1-runner-allocation.md).
 H01: isolated candidate only.
 H02-A: independent staging primitives implemented; focused local 24/24 PASS; full repository Linux and macOS Intel/APFS 50/50 PASS each; remaining H02 gates and independent review pending. See [contract](FILESYSTEM_SAFETY.md) and [evidence](evidence/H02-A-filesystem-primitives.md).
+H02-B: read-only inventory, explicit permission status and real process lock/termination tests implemented; local 42/42 filesystem tests PASS, three unprivileged permission probes PASS. Full CI and remaining review/metadata gates pending. See [evidence](evidence/H02-B-inventory-and-process-locks.md).
 H03-H06: not started.
 Production use: HOLD.
 
