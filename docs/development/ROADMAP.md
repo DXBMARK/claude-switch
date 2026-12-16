@@ -1,0 +1,33 @@
+# Workspace integrity contribution roadmap
+
+Baseline: upstream v1.3.0, e2110cfed99683fd0c079604b364b93fd395b0a2. Keep main unchanged. Use dev and bounded reviewable changes. No release, installation, or upstream submission without review.
+
+## Constitution
+- Preserve originals and unknown data; never silently discard conflicting values or guess undocumented schemas.
+- Work only in disposable offline fixtures. No access to real home directories, repositories, application processes, browser databases, authentication stores, external services, or real user data during tests.
+- Keep authorization, organization boundaries, billing, authentication, and usage enforcement unchanged. Cloud/account data is not a local filesystem migration target.
+- Public repository: synthetic data and redacted evidence only. Never commit credentials, private paths, logs, transcripts, memory or customer data.
+- Treat local Claude Code, Desktop, Cowork and cloud data as distinct compatibility surfaces.
+- Record commands, exit codes, exact Git SHAs, artifact hashes and test results; never conflate a prototype with integration acceptance.
+
+## Stages and dependency gates
+| Stage | Deliverable | Exit gate |
+|---|---|---|
+| H00 | Pinned baseline; source/compatibility inventory; isolated characterization tests | Reproduction on full pinned tree, review of evidence |
+| H01 | Strict, pure JSON planning and versioned schema adapters | Conflict preservation; schema evidence; negative tests |
+| H02 | Filesystem containment and cooperative exclusive locking | No writes outside fixture root; race, links, permissions and path tests |
+| H03 | Verified snapshots, staged commit, durable journal, recovery | Process termination and interruption during rollback; independent restore verification |
+| H04 | Bounded integration of approved local, non-auth integrity operations | All regression tests; no behavior change outside approved scope; macOS APFS validation |
+| H05 | Arabic localization and RTL | Native macOS UI, English parity, mixed direction and accessibility |
+| H06 | Candidate acceptance and upstream review | Independent review, full evidence, owner approval |
+
+The H01 pure planner uses a synthetic records schema only. It is deliberately not imported by the upstream CLI. Do not infer real application schema from it.
+
+## Handoff
+After each accepted slice, publish a sanitized checkpoint containing stage ID, scope, parent and tested commit, remote ref, test evidence, outstanding blockers, rollback path and exact next task. Stop the session. Start the next session from the latest accepted checkpoint after checking branch, commit, working tree, current roadmap and evidence. If interrupted, keep a separate INCOMPLETE checkpoint; do not relabel unfinished work as accepted. Preserve uncommitted files and do not reset or clean them. Maintain a single writer per working tree. The full original user conversation is not a prerequisite to resume a documented task.
+
+## Current status
+H00: evidence prepared, full-tree and independent review pending.
+H01: isolated candidate only.
+H02-H06: not started.
+Production use: HOLD.
