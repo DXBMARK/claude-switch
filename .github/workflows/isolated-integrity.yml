@@ -15,8 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Intel pool avoids the observed ARM64 allocation failure. ARM64 remains a separate acceptance gate.
-        os: [ubuntu-latest, macos-15-intel]
+        # ARM64 allocation probe passed on 2026-12-17 (run 49846842416).
+        # Retain Intel and Linux coverage; exercise the actual suite on Apple Silicon too.
+        os: [ubuntu-latest, macos-15-intel, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
